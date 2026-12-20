@@ -1,0 +1,30 @@
+version: "3.9"
+
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: urlshortener
+      POSTGRES_PASSWORD: urlshortener
+      POSTGRES_DB: urlshortener
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  shortener:
+    build: .
+    depends_on:
+      - db
+    environment:
+      SERVER_ADDRESS: "0.0.0.0:8080"
+      BASE_URL: "http://localhost:8080/"
+      DATABASE_DSN: "postgres://urlshortener:urlshortener@db:5432/urlshortener?sslmode=disable"
+      SECRET_KEY: "5607324a1ae1e5ebc2995d16dc23ae96"
+    ports:
+      - "8080:8080"
+    command: ["/usr/local/bin/shortener"]
+
+volumes:
+  pgdata:

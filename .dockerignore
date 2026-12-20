@@ -1,0 +1,7 @@
+# Exclude local binaries and temporary files
+shortener
+*.log
+*.tmp
+**/testdata
+**/vendor
+**/node_modules
